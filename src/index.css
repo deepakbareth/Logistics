@@ -1,0 +1,32 @@
+/* 1. Import Tailwind v4 */
+@import "tailwindcss";
+
+/* 2. Define your V2V Logistics Theme Colors */
+@theme {
+  --color-brand-blue-deep: #0e3776;
+  --color-brand-blue-accent: #2563eb;
+  --color-brand-orange: #f97316;
+
+  --color-ui-bg: #ffffff;
+  --color-ui-text-main: #1f2937;
+  --color-ui-text-subtle: #6b7280;
+}
+
+/* 3. Safe Global Resets */
+@layer base {
+  html {
+    /* Makes clicking Navbar links scroll smoothly instead of jumping instantly */
+    scroll-behavior: smooth; 
+    
+    /* Makes text look sharper and more premium on high-end monitors */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ui-bg, #ffffff);
+    color: var(--color-ui-text-main, #1f2937);
+    /* Absolutely critical: prevents the screen from moving left/right by accident */
+    overflow-x: hidden; 
+  }
+}
